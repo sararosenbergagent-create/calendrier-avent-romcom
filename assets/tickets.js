@@ -276,24 +276,17 @@
 
   // ---------- Le ticket jaune de l'en-tête ----------
   var ceSoir = document.getElementById("ce-soir");
-  var SAC = " <i>Les autres sont mélangés, comme au fond d'un sac à main.</i>";
   function majCeSoir() {
     if (apercu) { ceSoir.innerHTML = ""; return; }
     if (avant) {
-      var jours = Math.round((Date.UTC(ANNEE, 11, 1) - Date.UTC(auj.a, auj.m - 1, auj.j)) / 86400000);
-      ceSoir.innerHTML = "<b>" + (jours > 1 ? "Dans " + jours + " jours" : "Demain soir") + "</b>" +
-        "Première séance le mardi 1<sup>er</sup> décembre. Le ticket n°1 est le gros." + SAC;
+      ceSoir.innerHTML = "<b>Première séance le mardi 1<sup>er</sup> décembre</b>";
     } else if (pendant) {
       var j = auj.j;
-      if (!estOuverte(j)) {
-        ceSoir.innerHTML = "<b>Ce soir, le " + numHTML(j) + "</b>Le ticket n°" + j + " vous attend, c'est le gros." + SAC;
-      } else if (j < 24) {
-        ceSoir.innerHTML = "<b>Ce soir, le " + numHTML(j) + "</b>Ticket déchiré, bonne séance. Le prochain s'ouvre demain, le " + (j + 1) + " décembre.";
-      } else {
-        ceSoir.innerHTML = "<b>Joyeux Noël</b>Les 24 tickets sont déchirés. Bonne séance de réveillon.";
-      }
+      if (!estOuverte(j)) ceSoir.innerHTML = "<b>Ce soir, séance n°" + j + "</b>";
+      else if (j < 24) ceSoir.innerHTML = "<b>Prochaine séance demain, le " + (j + 1) + " décembre</b>";
+      else ceSoir.innerHTML = "<b>Joyeux Noël</b>";
     } else {
-      ceSoir.innerHTML = "<b>Les 24 séances</b>Tous les tickets sont ouverts. Bonnes séances !";
+      ceSoir.innerHTML = "<b>Les 24 séances sont ouvertes</b>";
     }
   }
   majCeSoir();

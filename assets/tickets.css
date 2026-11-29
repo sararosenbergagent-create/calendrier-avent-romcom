@@ -55,7 +55,7 @@ h1 .romcom { font-size: clamp(104px, 15.2vw, 215px); letter-spacing: -.02em; col
           mask: radial-gradient(circle at 0 50%, transparent 14px, #000 14.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 14px, #000 14.5px) right / 50% 100% no-repeat;
 }
 .ce-soir:empty { visibility: hidden; }
-.ce-soir b { display: block; font-size: 44px; font-weight: 900; line-height: .9; text-transform: uppercase; margin-bottom: 8px; }
+.ce-soir b { display: block; font-size: 40px; font-weight: 900; line-height: .95; text-transform: uppercase; text-wrap: balance; }
 .ce-soir i { font-family: var(--f-texte); font-size: 24px; font-weight: 400; }
 
 .accroche {
