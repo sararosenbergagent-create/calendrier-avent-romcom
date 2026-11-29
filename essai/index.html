@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Essai · Le calendrier de l'avent de la romcom</title>
+  <meta name="theme-color" content="#17101a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='7' width='30' height='18' rx='2' fill='%23ff4f9a'/%3E%3Ccircle cx='23' cy='7' r='3' fill='%2317101a'/%3E%3Ccircle cx='23' cy='25' r='3' fill='%2317101a'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/tickets.css?v=1">
+</head>
+<body>
+  <header class="haut">
+    <h1>
+      <span class="l1">Le calendrier de l'avent</span>
+      <span class="l2"><span class="de">de la</span> <span class="romcom">Romcom</span></span>
+    </h1>
+    <div class="ce-soir" id="ce-soir" aria-live="polite"></div>
+  </header>
+  <p class="accroche">24 bonnes comédies romantiques, <em>une séance par jour</em> jusqu'à Noël.</p>
+  <p class="apercu" id="apercu" hidden>Mode aperçu : tous les tickets sont ouverts. Les visiteurs ne voient pas ce mode.</p>
+
+  <main>
+    <div class="tas" id="tas"></div>
+  </main>
+
+  <footer class="pied">
+    <nav>
+      <a href="../manifeste.html">Le manifeste</a>
+      <a href="../qui-sommes-nous.html">Qui sommes-nous&nbsp;?</a>
+    </nav>
+    <p class="mentions">Affiches et images © leurs ayants droit respectifs. Fiches techniques : TMDB. Plateformes : JustWatch.</p>
+  </footer>
+
+  <dialog class="fiche" id="fiche" aria-labelledby="fiche-titre">
+    <button class="fermer" type="button" aria-label="Fermer la fiche">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    </button>
+    <div class="fiche-contenu" id="fiche-contenu"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>window.BASE = "../";</script>
+  <script src="../assets/films.js?v=12"></script>
+  <script src="../assets/tickets.js?v=1"></script>
+</body>
+</html>
