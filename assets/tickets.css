@@ -90,9 +90,29 @@ h1 .romcom { font-size: clamp(104px, 15.2vw, 215px); letter-spacing: -.02em; col
 .ticket {
   position: relative; display: flex; height: 100%;
   background: var(--c); color: var(--e); border-radius: 4px;
-  -webkit-mask: radial-gradient(circle at calc(100% - var(--talon)) 0, transparent 11px, #000 11.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--talon)) 100%, transparent 11px, #000 11.5px) bottom / 100% 50% no-repeat;
-          mask: radial-gradient(circle at calc(100% - var(--talon)) 0, transparent 11px, #000 11.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--talon)) 100%, transparent 11px, #000 11.5px) bottom / 100% 50% no-repeat;
   --talon: 70px;
+  --cran: 9px;       /* pas des crans sur les côtés */
+  --cran-r: 3.4px;   /* taille d'un cran */
+  /* Côtés crantés comme un ticket à l'ancienne, plus deux encoches sur la ligne de déchirure.
+     Toutes les couches couvrent le ticket entier, et on garde leur intersection. */
+  mask-image:
+    radial-gradient(circle at calc(100% - var(--talon)) 0, #0000 11px, #000 11.5px),
+    radial-gradient(circle at calc(100% - var(--talon)) 100%, #0000 11px, #000 11.5px),
+    radial-gradient(circle at 0 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px)),
+    radial-gradient(circle at 100% 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px));
+  mask-size: 100% 100%, 100% 100%, 100% var(--cran), 100% var(--cran);
+  mask-position: 0 0, 0 0, 0 0, 0 0;
+  mask-repeat: no-repeat, no-repeat, repeat-y, repeat-y;
+  mask-composite: intersect;
+  -webkit-mask-image:
+    radial-gradient(circle at calc(100% - var(--talon)) 0, #0000 11px, #000 11.5px),
+    radial-gradient(circle at calc(100% - var(--talon)) 100%, #0000 11px, #000 11.5px),
+    radial-gradient(circle at 0 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px)),
+    radial-gradient(circle at 100% 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px));
+  -webkit-mask-size: 100% 100%, 100% 100%, 100% var(--cran), 100% var(--cran);
+  -webkit-mask-position: 0 0, 0 0, 0 0, 0 0;
+  -webkit-mask-repeat: no-repeat, no-repeat, repeat-y, repeat-y;
+  -webkit-mask-composite: source-in;
 }
 .corps { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 14px 18px; }
 .petit { font-weight: 800; font-size: 17px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.1; }
@@ -136,7 +156,24 @@ h1 .romcom { font-size: clamp(104px, 15.2vw, 215px); letter-spacing: -.02em; col
 .t[data-jour="24"]:not(.vedette):not(.vu) .ticket { background: var(--creme); color: var(--rouge); }
 
 /* Déchiré : le talon est parti, l'affiche apparaît */
-.t.vu .ticket { -webkit-mask: none; mask: none; clip-path: var(--dechire); }
+.t.vu .ticket {
+  /* déchiré : plus de ligne de déchirure, on garde les côtés crantés */
+  mask-image:
+    radial-gradient(circle at 0 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px)),
+    radial-gradient(circle at 100% 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px));
+  mask-size: 100% var(--cran), 100% var(--cran);
+  mask-position: 0 0, 0 0;
+  mask-repeat: repeat-y, repeat-y;
+  mask-composite: intersect;
+  -webkit-mask-image:
+    radial-gradient(circle at 0 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px)),
+    radial-gradient(circle at 100% 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px));
+  -webkit-mask-size: 100% var(--cran), 100% var(--cran);
+  -webkit-mask-position: 0 0, 0 0;
+  -webkit-mask-repeat: repeat-y, repeat-y;
+  -webkit-mask-composite: source-in;
+  clip-path: var(--dechire);
+}
 .photo { position: relative; width: 46%; flex: none; overflow: hidden; background: var(--c); }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.3); mix-blend-mode: multiply; }
 .infos { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 14px 28px 14px 16px; }
@@ -157,7 +194,15 @@ h1 .romcom { font-size: clamp(104px, 15.2vw, 215px); letter-spacing: -.02em; col
 
 /* Le geste : le talon s'arrache */
 .talon-vole {
-  position: fixed; z-index: 20; pointer-events: none;
+  position: fixed; z-index: 20; pointer-events: none; --cran: 9px; --cran-r: 3.4px;
+  mask-image: radial-gradient(circle at 0 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px)), radial-gradient(circle at 100% 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px));
+  mask-size: 100% var(--cran), 100% var(--cran);
+  mask-repeat: repeat-y, repeat-y;
+  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(circle at 0 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px)), radial-gradient(circle at 100% 50%, #0000 var(--cran-r), #000 calc(var(--cran-r) + .2px));
+  -webkit-mask-size: 100% var(--cran), 100% var(--cran);
+  -webkit-mask-repeat: repeat-y, repeat-y;
+  -webkit-mask-composite: source-in;
   animation: arrache .75s var(--sortie) forwards;
 }
 @keyframes arrache {
@@ -273,7 +318,7 @@ h1 .romcom { font-size: clamp(104px, 15.2vw, 215px); letter-spacing: -.02em; col
   .tas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 18px 12px; padding: 30px 14px 48px; }
   .t { grid-column: span 1; }
   .t.vedette { grid-column: span 2; grid-row: span 2; }
-  .ticket { --talon: 40px; }
+  .ticket { --talon: 40px; --cran: 6px; --cran-r: 2.2px; }
   .t.vedette .ticket { --talon: 56px; }
   .corps { padding: 10px 10px 12px; }
   .petit { font-size: 13px; }
