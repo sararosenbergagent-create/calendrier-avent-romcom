@@ -34,6 +34,21 @@ img { display: block; max-width: 100%; }
 :focus-visible { outline: 3px solid var(--jaune); outline-offset: 4px; }
 sup { font-size: .62em; line-height: 0; vertical-align: .55em; text-transform: none; letter-spacing: 0; }
 
+
+/* ---------- Menu du haut ---------- */
+.menu {
+  max-width: 1360px; margin: 0 auto;
+  padding: 18px max(40px, env(safe-area-inset-right)) 0 max(40px, env(safe-area-inset-left));
+  display: flex; justify-content: flex-end; align-items: baseline; gap: 30px;
+}
+.menu a { font-weight: 800; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--creme-2); }
+.menu a:hover { color: var(--jaune); }
+.menu a[aria-current="page"] { color: var(--jaune); }
+@media (max-width: 640px) {
+  .menu { padding: 14px 18px 0; gap: 10px 16px; justify-content: flex-start; flex-wrap: wrap; }
+  .menu a { font-size: 12.5px; letter-spacing: .05em; }
+}
+
 /* ---------- En-tête ---------- */
 .haut {
   max-width: 1360px; margin: 0 auto;
