@@ -111,7 +111,7 @@
     if (estOuverte(jour)) {
       return '<span class="ticket">' +
         '<span class="photo"><img src="' + src(f.affiche) + '" alt="" loading="lazy" width="500" height="750"></span>' +
-        '<span class="infos">' + seance + '<span class="titre">' + echapper(f.titreVF || f.titre) + "</span>" +
+        '<span class="infos">' + seance + '<span class="titre' + (f.titre.length > 15 ? " long" : "") + '">' + echapper(f.titre) + "</span>" +
           '<span class="petit">' + f.annee + " · " + echapper(f.realisation[0] || "") + "</span></span>" +
         '<span class="num-vu" aria-hidden="true">' + jour + "</span>" +
       "</span>";
@@ -133,7 +133,7 @@
     b.classList.toggle("prete", debloq && !ouverte);
     b.classList.toggle("vu", ouverte);
     b.innerHTML = contenuTicket(jour);
-    if (ouverte) b.setAttribute("aria-label", "Séance du " + dateTexte(jour) + " : " + (f.titreVF || f.titre) + ". Voir la fiche");
+    if (ouverte) b.setAttribute("aria-label", "Séance du " + dateTexte(jour) + " : " + f.titre + ". Voir la fiche");
     else if (debloq) b.setAttribute("aria-label", "Déchirer le ticket du " + dateTexte(jour));
     else b.setAttribute("aria-label", "Ticket du " + dateTexte(jour) + ", pas encore disponible");
   }
@@ -247,7 +247,7 @@
           '<img class="fiche-affiche" src="' + src(f.affiche) + '" alt="Affiche du film ' + echapper(f.titre) + '" width="500" height="750">' +
           "<div>" +
             '<h2 class="fiche-titre" id="fiche-titre">' + echapper(f.titre) + "</h2>" +
-            '<p class="fiche-vf">' + (f.titreVF ? echapper(f.titreVF) + ", " : "") + f.annee + "</p>" +
+            '<p class="fiche-vf">' + (f.titreVF ? "En VF : " + echapper(f.titreVF) + ", " : "") + f.annee + "</p>" +
           "</div>" +
           '<div class="generique">' + generique + "</div>" +
         "</div>" +
