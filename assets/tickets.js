@@ -7,9 +7,16 @@
   // Les tickets sont mélangés, comme au fond d'un sac à main (même ordre que la version précédente)
   var ORDRE = [7, 18, 3, 22, 11, 1, 15, 9, 24, 5, 13, 20, 2, 17, 10, 6, 23, 12, 4, 19, 14, 8, 21, 16];
   var CLE_STOCKAGE = "romcom-avent-" + ANNEE + "-ouvertes"; // la même clé qu'avant : les tickets déjà ouverts le restent
-  // [fond, encre] de chaque ticket
-  var COULEURS = [["#ff4f9a", "#1a0f14"], ["#ff7a1a", "#1a0f14"], ["#ffd21f", "#1a0f14"], ["#1fbf86", "#1a0f14"],
-                  ["#2f5bff", "#fff6e8"], ["#e8322b", "#fff6e8"], ["#b08cff", "#1a0f14"], ["#fff6e8", "#1a0f14"]];
+  // Les couleurs des tickets, et la couleur de chacun dans l'ordre d'affichage du tas.
+  // 16 couleurs : le rouge et l'encre foncée donnent un texte crème, les autres un texte presque noir.
+  var PALETTE = [
+    ["#ff4f9a", "#1a0f14"], ["#ff2ea6", "#1a0f14"], ["#ff7a1a", "#1a0f14"], ["#ff6f61", "#1a0f14"],
+    ["#ffd21f", "#1a0f14"], ["#c6d93b", "#1a0f14"], ["#1fbf86", "#1a0f14"], ["#7fe3c4", "#1a0f14"],
+    ["#17c3d4", "#1a0f14"], ["#8ed1ff", "#1a0f14"], ["#2f5bff", "#fff6e8"], ["#b08cff", "#1a0f14"],
+    ["#5b2e6b", "#fff6e8"], ["#7b1e3a", "#fff6e8"], ["#e8322b", "#fff6e8"], ["#8a8fa3", "#fff6e8"]
+  ];
+  // une couleur par case du tas, choisie pour que deux tickets voisins ne se ressemblent jamais
+  var MELANGE = [10, 0, 4, 12, 8, 2, 7, 14, 11, 5, 1, 15, 3, 6, 9, 13, 4, 1, 8, 12, 5, 11, 7, 14];
   var ROTATIONS = [-2.5, -1.5, -0.8, 0.6, 1.2, 2, 2.8, -2, 1.6, -1.1];
   var JOURS_COURTS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
 
@@ -70,7 +77,9 @@
     });
   }
   function src(chemin) { return BASE + chemin; }
-  function couleur(jour) { return COULEURS[(jour * 3) % COULEURS.length]; }
+  var COULEUR_DU_JOUR = {};
+  ORDRE.forEach(function (jour, i) { COULEUR_DU_JOUR[jour] = PALETTE[MELANGE[i]]; });
+  function couleur(jour) { return COULEUR_DU_JOUR[jour] || PALETTE[0]; }
   function rotation(jour) { return ROTATIONS[(jour * 7) % ROTATIONS.length]; }
 
   // Bord déchiré : le talon a été arraché
