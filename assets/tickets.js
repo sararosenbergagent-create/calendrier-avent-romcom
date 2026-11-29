@@ -82,7 +82,8 @@
   })();
 
   // ---------- Le ticket vedette : celui du jour (ou le 1er avant le début) ----------
-  var vedette = pendant ? auj.j : avant ? 1 : null;
+  // Pas de ticket mis en avant : comme dans un vrai calendrier de l'avent, on cherche le sien.
+  var vedette = null;
 
   // ---------- Mise en page du tas (ordinateur : 8 colonnes, sans trou) ----------
   var RANGS_3 = [[3, 3, 2], [2, 3, 3], [3, 2, 3]];
@@ -107,7 +108,7 @@
 
   function contenuTicket(jour) {
     var f = film(jour), v = jour === vedette;
-    var seance = '<span class="petit">' + (estDebloquee(jour) || v ? "Séance du " : "Dispo le ") + jourCourt(jour) + " " + numHTML(jour) + " déc.</span>";
+    var seance = '<span class="petit">Séance du ' + jourCourt(jour) + " " + numHTML(jour) + " déc.</span>";
     if (estOuverte(jour)) {
       return '<span class="ticket">' +
         '<span class="photo"><img src="' + src(f.affiche) + '" alt="" loading="lazy" width="500" height="750"></span>' +
@@ -116,7 +117,7 @@
         '<span class="num-vu" aria-hidden="true">' + jour + "</span>" +
       "</span>";
     }
-    var talon = estDebloquee(jour) ? "À déchirer" : "Entrée · n° 00" + (jour < 10 ? "0" : "") + jour;
+    var talon = "Entrée · n° 00" + (jour < 10 ? "0" : "") + jour;
     var tampon = "";
     if (v && estDebloquee(jour)) tampon = '<span class="tampon" aria-hidden="true">Ce<br>soir&nbsp;!</span>';
     else if (v) tampon = '<span class="tampon" aria-hidden="true">Première<br>séance</span>';

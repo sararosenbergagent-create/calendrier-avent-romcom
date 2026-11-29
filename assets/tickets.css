@@ -85,7 +85,7 @@ h1 .romcom { font-size: clamp(104px, 15.2vw, 215px); letter-spacing: -.02em; col
   -webkit-tap-highlight-color: transparent;
 }
 .t:focus-visible { outline: 3px solid var(--jaune); outline-offset: 6px; }
-.t:not(.futur):hover { rotate: 0deg; translate: 0 -4px; }
+.t:hover { rotate: 0deg; translate: 0 -4px; }
 
 .ticket {
   position: relative; display: flex; height: 100%;
@@ -104,9 +104,7 @@ h1 .romcom { font-size: clamp(104px, 15.2vw, 215px); letter-spacing: -.02em; col
 }
 .talon span { writing-mode: vertical-rl; rotate: 180deg; font-weight: 800; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
 
-/* À venir : ticket éteint, tamponné */
-.t.futur { cursor: default; }
-.t.futur .ticket { background: color-mix(in oklab, var(--c) 30%, var(--nuit-2)); color: color-mix(in oklab, var(--c) 55%, var(--creme)); }
+/* À venir ou disponible : les tickets fermés se ressemblent tous, on cherche celui du jour */
 .tampon-date {
   position: absolute; right: calc(var(--talon) + 14px); top: 14px;
   border: 2px solid currentColor; padding: 3px 8px 2px;
@@ -136,7 +134,6 @@ h1 .romcom { font-size: clamp(104px, 15.2vw, 215px); letter-spacing: -.02em; col
 
 /* Le 24 : le ticket du réveillon */
 .t[data-jour="24"]:not(.vedette):not(.vu) .ticket { background: var(--creme); color: var(--rouge); }
-.t[data-jour="24"].futur:not(.vedette) .ticket { background: color-mix(in oklab, var(--creme) 38%, var(--nuit-2)); color: var(--creme); }
 
 /* Déchiré : le talon est parti, l'affiche apparaît */
 .t.vu .ticket { -webkit-mask: none; mask: none; clip-path: var(--dechire); }
