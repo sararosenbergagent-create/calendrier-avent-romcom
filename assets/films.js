@@ -1,6 +1,6 @@
 // Les 24 fiches du calendrier. Pour corriger un texte, modifiez-le ici puis remettez le fichier en ligne.
-// Plateformes ("abonnement" / "location") vérifiées le 26 octobre 2026 via JustWatch : pensez à les revérifier fin novembre.
-window.VERIF_PLATEFORMES = "26 octobre 2026";
+// Plateformes ("abonnement" / "location") vérifiées le 29 novembre 2026 via JustWatch.
+window.VERIF_PLATEFORMES = "29 novembre 2026";
 window.FILMS = [
   {
     "jour": 1,
@@ -33,8 +33,7 @@ window.FILMS = [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home"
     ],
     "affiche": "images/affiches/01.jpg",
     "scene": "images/scenes/01.jpg"
@@ -77,8 +76,8 @@ window.FILMS = [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/02.jpg",
     "scene": "images/scenes/02.jpg"
@@ -117,8 +116,8 @@ window.FILMS = [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/03.jpg",
     "scene": "images/scenes/03.jpg"
@@ -154,8 +153,6 @@ window.FILMS = [
     "location": [
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube",
       "Rakuten TV"
     ],
     "affiche": "images/affiches/04.jpg",
@@ -191,16 +188,15 @@ window.FILMS = [
     ],
     "abonnement": [
       "HBO Max",
-      "Paramount+",
-      "Molotov",
-      "SFR Play"
+      "Canal+",
+      "Paramount+"
     ],
     "location": [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/05.jpg",
     "scene": "images/scenes/05.jpg"
@@ -240,7 +236,6 @@ window.FILMS = [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
       "Pathé Home"
     ],
     "affiche": "images/affiches/06.jpg",
@@ -273,14 +268,14 @@ window.FILMS = [
       "L'histoire que Will raconte à sa fille nous rappelle 3 règles d’or : la vie est compliquée, l'amour fait des détours et le bonheur n'est pas toujours au rendez-vous. Entre un bon timing et une occasion manquée, la frontière est mince et les conséquences radicalement différentes ! Mais réjouissons-nous ! il n'y a jamais (ou rarement) qu'une seule histoire d'amour dans notre vie. Et elles n'ont pas besoin de finir par \"ils vécurent heureux et eurent beaucoup d'enfants\" pour valoir la peine d'être vécues."
     ],
     "abonnement": [
-      "Molotov"
+      "Ciné+ OCS",
+      "Molotov",
+      "SFR Play"
     ],
     "location": [
       "Apple TV",
       "Prime Video",
-      "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Canal VOD"
     ],
     "affiche": "images/affiches/07.jpg",
     "scene": "images/scenes/07.jpg"
@@ -311,13 +306,15 @@ window.FILMS = [
       "Parce que si vous n’êtes pas encore allé à Los Angeles, ce film vous donnera une vision cruellement juste de cette ville où la solitude se cache derrière le vernis des villas, où les amours s’effritent aussi vite que les étoiles sur Hollywood boulevard. Ville des solitudes magnifiées, L.A est une machine à sacrifier les êtres et émietter les rêves… Voilà ce que nous rappelle LaLaLand. Cherry on the cake, vous pourrez enfin comprendre et rire à la blague qui fait fureur à L.A : « Tu fais quoi dans la vie ? – Je suis actrice – Ah ! Et tu bosses dans quel bar ? »",
       "Pour le duo Ryan Gosling-Emma Stone, dont l’alchimie à l’écran, déjà éprouvée dans Crazy Stupid Love, nous envoûte irrésistiblement. Pas de porté façon Dirty Dancing dans LaLaLand, mais une valse sous une pluie d’étoiles qui nous rappelle qu’on a deux-trois classiques à réviser avec Mya Fraye avant de s’attaquer à la danse de l’amour."
     ],
-    "abonnement": [],
+    "abonnement": [
+      "Molotov"
+    ],
     "location": [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/08.jpg",
     "scene": "images/scenes/08.jpg"
@@ -354,8 +351,8 @@ window.FILMS = [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/09.jpg",
     "scene": "images/scenes/09.jpg"
@@ -388,15 +385,14 @@ window.FILMS = [
       "Pour cette scène (attention spoilers) totalement jouissive lors de la Wedding Shower plus-que-parfaite organisée par Helen : un pétage de plomb XXL d'Annie que même le surmoi semble avoir abandonnée. Vous savez... ce petit grain de moutarde qui vous fait vriller et franchir le point de non-retour, sans que vous soyez à même de vous préoccuper ni des conséquences ni du côté très très gênant de la scène...\n\nEt cerise sur la pièce montée, le chiot labrador en guise de cadeau aux invités (on vous le dit... On adore la détester Helen !)"
     ],
     "abonnement": [
-      "Disney+",
       "HBO Max"
     ],
     "location": [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/10.jpg",
     "scene": "images/scenes/10.jpg"
@@ -433,8 +429,7 @@ window.FILMS = [
     "location": [
       "Apple TV",
       "Prime Video",
-      "Orange VOD",
-      "YouTube",
+      "Pathé Home",
       "Rakuten TV"
     ],
     "affiche": "images/affiches/11.jpg",
@@ -475,8 +470,8 @@ window.FILMS = [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/12.jpg",
     "scene": "images/scenes/12.jpg"
@@ -515,8 +510,7 @@ window.FILMS = [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home"
     ],
     "affiche": "images/affiches/13.jpg",
     "scene": "images/scenes/13.jpg"
@@ -549,7 +543,6 @@ window.FILMS = [
       "Parce que ce film regorge de tips de séduction qu’il n’est jamais superflu de se remémorer pour ceux qui sont célibataires et attendent la fin du port du masque pour se lancer à la conquête de l’amour. On a listé notre top 5 :\n\n- Rester désirable en toutes circonstances - Rester positif même si le monde s’acharne contre vous - Toujours s’attirer les bonnes grâces des proches de la personne que vous draguez - Avoir en poche « un big move » mille fois éprouvé pour le premier rencard qui vous assure d'arriver à vos fins - Si l’amour a ses raisons que la raison ignore, tant pis ! Ecoutez votre coeur !"
     ],
     "abonnement": [
-      "Netflix",
       "HBO Max",
       "Ciné+ OCS",
       "Sooner",
@@ -560,8 +553,8 @@ window.FILMS = [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/14.jpg",
     "scene": "images/scenes/14.jpg"
@@ -595,7 +588,6 @@ window.FILMS = [
     "abonnement": [
       "Disney+",
       "Paramount+",
-      "Ciné+ OCS",
       "Sooner",
       "Molotov",
       "SFR Play"
@@ -604,8 +596,7 @@ window.FILMS = [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home"
     ],
     "affiche": "images/affiches/15.jpg",
     "scene": "images/scenes/15.jpg"
@@ -636,13 +627,15 @@ window.FILMS = [
       "Parce que loin de la frénésie des soirées parisiennes, des applications de rencontre et des amours impossibles, cette romcom d'Eric Besnard nous offre une parenthèse de poésie, qu'il s'agisse du lien que le réalisateur tisse entre les personnages ou des moments magiques qu'il distille habilement : comme lorsqu'il faut chauffer tout le verger à la bougie pour éviter le gel. On aime.",
       "Parce que les bonnes comédies romantiques françaises ne courent pas les rues, encore moins les rues hors des murs de Paris. On espère que vous goûterez aux merveilles avec autant de plaisir que nous."
     ],
-    "abonnement": [],
+    "abonnement": [
+      "Disney+"
+    ],
     "location": [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/16.jpg",
     "scene": "images/scenes/16.jpg"
@@ -680,8 +673,6 @@ window.FILMS = [
     "location": [
       "Apple TV",
       "Prime Video",
-      "Orange VOD",
-      "YouTube",
       "Pathé Home"
     ],
     "affiche": "images/affiches/17.jpg",
@@ -720,8 +711,8 @@ window.FILMS = [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/18.jpg",
     "scene": "images/scenes/18.jpg"
@@ -753,15 +744,15 @@ window.FILMS = [
       "Parce que la scène finale et le fameux porté sur la chanson « I’ve had the time of my life » est une raison à elle seule de revoir le film, et explique sans doute que Dirty Dancing soit un film dont on ne lassera probablement jamais. Et avouez-le, vous aussi, comme Ryan Gosling et Emma Stone (Crazy Stupid Love), comme Romain Duris et Vanessa Paradis (L’arnacoeur), vous vous êtes essayé au porté avec votre mec dans votre salon, ou peut-être dans la Méditerranée. Non, c’est que moi ?"
     ],
     "abonnement": [
-      "Disney+",
+      "Molotov",
       "Lionsgate+ (via Prime Video)"
     ],
     "location": [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/19.jpg",
     "scene": "images/scenes/19.jpg"
@@ -795,17 +786,13 @@ window.FILMS = [
       "Pour la galerie de personnages secondaires : François Damiens, fidèle à lui-même, Julie Ferrier en sœur psychorigide et Helena Noguerra en nymphomane délurée, sont tous savoureux. Et que dire d’Andrew Lincoln, le chasseur de zombies le plus sexy de la planète (The Walking Dead), que l’on ne se lasse pas d’écouter parler avec ce petit accent british à tomber."
     ],
     "abonnement": [
-      "Canal+",
-      "Ciné+ OCS",
-      "Molotov",
-      "SFR Play"
+      "Canal+"
     ],
     "location": [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/20.jpg",
     "scene": "images/scenes/20.jpg"
@@ -847,8 +834,6 @@ window.FILMS = [
     "location": [
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube",
       "Pathé Home"
     ],
     "affiche": "images/affiches/21.jpg",
@@ -881,16 +866,13 @@ window.FILMS = [
       "Parce que vous ne mangerez plus jamais une tarte aux pommes dans un restaurant sans penser à Meg Ryan. On ne décrit plus cette scène cultissime où Sally et Harry sont attablés chez Katz's Delicatessen pour déjeuner. Sally prétend que les hommes ne peuvent pas faire la différence entre un véritable orgasme et un orgasme simulé. Pour le prouver à Harry, elle simule un orgasme en plein milieu du restaurant. Echec et mat !"
     ],
     "abonnement": [
-      "Prime Video",
-      "Ciné+ OCS",
-      "SFR Play"
+      "Prime Video"
     ],
     "location": [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home"
     ],
     "affiche": "images/affiches/22.jpg",
     "scene": "images/scenes/22.jpg"
@@ -922,14 +904,16 @@ window.FILMS = [
       "Parce que le duo d’actrices Kate Winslet et Cameron Diaz s’amuse, cela se voit, et que leur énergie est contagieuse. Kate Winslet est lumineuse en amoureuse inconsolable. Cameron Diaz est hilarante – comme à son habitude - en bombe ultrasophistiquée perdue dans la campagne anglaise. Et comme la jeune maman a décidé de se retirer définitivement des studios pour pouponner avec son homme, Benji Madden, le guitariste des Good Charlotte, c’est l’occasion aussi de s’offrir une petite rétrospective !"
     ],
     "abonnement": [
-      "Prime Video"
+      "Prime Video",
+      "TF1+",
+      "Molotov"
     ],
     "location": [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/23.jpg",
     "scene": "images/scenes/23.jpg"
@@ -961,14 +945,15 @@ window.FILMS = [
       "Parce qu’on apprend quelques petites choses utiles sur l’amour : certains basiques (l’amour n’est ni une question d’âge ni de culture ; il vaut mieux acheter le même cadeau de Noël à sa femme et à sa maîtresse pour éviter les malentendus), et certaines découvertes (certains hommes sont prêts à apprendre la batterie ou le portugais pour séduire une femme). On apprend, aussi, qu’il est partout, tout autour de nous, si l’on prend le temps de s’arrêter et de bien regarder. Et ça, ça fait du bien."
     ],
     "abonnement": [
-      "Prime Video"
+      "Prime Video",
+      "Molotov"
     ],
     "location": [
       "Apple TV",
       "Prime Video",
       "Canal VOD",
-      "Orange VOD",
-      "YouTube"
+      "Pathé Home",
+      "Rakuten TV"
     ],
     "affiche": "images/affiches/24.jpg",
     "scene": "images/scenes/24.jpg"

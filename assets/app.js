@@ -47,6 +47,10 @@
   function film(jour) { return films[jour - 1]; }
   function estDebloquee(jour) { return jour <= debloquees; }
   function dateTexte(jour) { return (jour === 1 ? "1er" : jour) + " décembre"; }
+  // version affichée : « 1er » avec l'exposant, sans coupure de ligne
+  function dateHTML(jour) {
+    return '<span class="date">' + (jour === 1 ? '1<span class="ordinal">er</span>' : jour) + " décembre</span>";
+  }
   function jourSemaine(jour) {
     return new Date(Date.UTC(ANNEE, 11, jour)).toLocaleDateString("fr-FR", { weekday: "long", timeZone: "UTC" });
   }
@@ -168,7 +172,7 @@
           '<h2 class="fiche-titre" id="fiche-titre">' + echapper(f.titre) + "</h2>" +
           '<p class="fiche-vf">' + (f.titreVF ? "(VF : " + echapper(f.titreVF) + "), " : "") +
             '<span class="fiche-annee">' + f.annee + "</span></p>" +
-          '<p class="fiche-date">Case du ' + jourSemaine(jour) + " " + dateTexte(jour) + "</p>" +
+          '<p class="fiche-date">Case du ' + jourSemaine(jour) + " " + dateHTML(jour) + "</p>" +
         "</div>" +
         '<div class="generique">' + generique + "</div>" +
       "</div>" +
@@ -203,15 +207,15 @@
     if (debloquees === 0) {
       var maintenant = Date.UTC(auj.a, auj.m - 1, auj.j);
       var jours = Math.round((Date.UTC(ANNEE, 11, 1) - maintenant) / 86400000);
-      statut.textContent = jours > 1 ? "Première séance le 1er décembre, dans " + jours + " jours"
-        : "Première séance le 1er décembre";
+      statut.innerHTML = jours > 1 ? "Première séance le " + dateHTML(1) + ", dans " + jours + " jours"
+        : "Première séance le " + dateHTML(1);
     } else if (auj.a === ANNEE && auj.m === 12 && auj.j <= 24) {
       var jourJ = auj.j;
       if (ouvertes.indexOf(jourJ) === -1) {
         statut.innerHTML = '<button type="button" class="vers-case" data-jour="' + jourJ + '">Trouver la case du ' +
-          dateTexte(jourJ) + "</button>";
+          dateHTML(jourJ) + "</button>";
       } else if (jourJ < 24) {
-        statut.textContent = "Prochaine séance demain, " + dateTexte(jourJ + 1);
+        statut.innerHTML = "Prochaine séance demain, " + dateHTML(jourJ + 1);
       } else {
         statut.textContent = "Joyeux Noël, les 24 cases sont ouvertes";
       }
