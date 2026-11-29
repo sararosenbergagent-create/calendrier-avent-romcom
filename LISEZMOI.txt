@@ -3,63 +3,57 @@ LE CALENDRIER DE L'AVENT DE LA ROMCOM
 
 CE QUE CONTIENT CE DOSSIER
 --------------------------
-index.html              La page du calendrier (les 24 cases et les fiches en popup)
+index.html              Le tas de tickets (les 24 séances) et les fiches en popup
 manifeste.html          Le manifeste de la comédie romantique
-qui-sommes-nous.html    La page Qui sommes-nous (texte à compléter)
+qui-sommes-nous.html    Qui sommes-nous (Vanessa Caffin et Sara Rosenberg)
+assets/tickets.css      Le style : couleurs, polices, tickets crantés, pages texte
+assets/tickets.js       Le fonctionnement : dates, déchirure, fiche, lien direct
 assets/films.js         LES TEXTES DES 24 FICHES : titres, crédits, pitch, 3 raisons, plateformes
-assets/style.css        Le style (couleurs, polices, mise en page)
-assets/app.js           Le fonctionnement (dates, ouverture des cases, popup)
-images/affiches/        Les affiches officielles (01.jpg = case 1, etc.)
-images/scenes/          Les images qui remplacent la porte une fois la case ouverte
-
-METTRE LE SITE EN LIGNE (le plus simple : Netlify, gratuit)
------------------------------------------------------------
-1. Allez sur https://app.netlify.com/drop
-2. Créez un compte gratuit si on vous le demande.
-3. Glissez-déposez le dossier "calendrier-romcom" entier dans la page.
-4. Netlify vous donne une adresse du type https://xxxx.netlify.app : le site est en ligne.
-5. (Facultatif) Dans Netlify, "Domain settings" permet de renommer l'adresse
-   ou de brancher votre propre nom de domaine.
-
-Pour une mise à jour : sur Netlify, ouvrez le site, onglet "Deploys",
-puis glissez à nouveau le dossier.
-
-Autre hébergeur (OVH, o2switch, etc.) : envoyez tout le contenu du dossier
-par FTP à la racine de votre site. Aucun réglage particulier n'est nécessaire.
+assets/fonts/           Les deux polices, hébergées ici (aucun appel à Google)
+images/affiches/        Les affiches officielles (01.jpg = séance 1, etc.)
+images/scenes/          Les images qui remplacent le ticket une fois déchiré
+images/partage-tickets.jpg  L'image qui s'affiche quand on partage le lien
 
 COMMENT ÇA MARCHE
 -----------------
-- Chaque case se débloque à minuit (heure de Paris), du 1er au 24 décembre 2026.
-- Avant le 1er décembre, toutes les cases sont fermées et un compte à rebours s'affiche.
-- Une case débloquée scintille. Quand le visiteur clique, la porte pivote,
-  l'image du film apparaît et la fiche s'ouvre.
-- Une case ouverte le reste (le navigateur du visiteur s'en souvient).
-- Après Noël, toutes les cases restent accessibles.
+- Un ticket par jour, du 1er au 24 décembre 2026, ouvert à minuit (heure de Paris).
+- Les numéros sont mélangés : on cherche le sien, comme dans un vrai calendrier de l'avent.
+  Aucun ticket n'est mis en avant, tous les tickets fermés se ressemblent.
+- L'encart jaune en haut à droite donne la date de la première séance avant le 1er décembre,
+  puis « Ce soir, séance n°X », et le lendemain la date de la prochaine séance.
+- Un ticket à venir tremble au clic et rappelle sa date d'ouverture.
+- Un ticket disponible se déchire : le talon s'arrache, l'affiche apparaît, la fiche s'ouvre.
+- Un ticket déchiré le reste (le navigateur du visiteur s'en souvient).
 
-RELIRE AVANT LE 1ER DÉCEMBRE
-----------------------------
-Ajoutez ?apercu à la fin de l'adresse pour tout ouvrir, par exemple :
-  https://xxxx.netlify.app/?apercu
-Ou simulez un jour précis :
-  https://xxxx.netlify.app/?date=2026-12-10
+RELIRE AVANT PUBLICATION
+------------------------
+?date=2026-12-09&vus=1-6   simule le 9 décembre avec les tickets 1 à 6 déjà déchirés
+?date=2026-12-27&vus=1-24  simule l'après-Noël, tout ouvert
+?apercu                    ouvre les 24 cases
+#case-12                   ouvre directement la fiche de la séance 12
 
-À savoir : le verrouillage se fait dans le navigateur. Quelqu'un de très
-curieux qui fouille le code pourrait lire les fiches en avance.
+Ces paramètres servent à la relecture : ils n'enregistrent rien.
 
 MODIFIER UN TEXTE
 -----------------
-Ouvrez assets/films.js avec un éditeur de texte (TextEdit en mode texte brut,
-ou mieux : VS Code). Chaque film commence par "jour": N. Modifiez le texte
-entre guillemets, en gardant les guillemets et les virgules.
-Dans un texte, \n signifie "retour à la ligne".
+Ouvrez assets/films.js (VS Code, ou TextEdit en texte brut). Chaque film commence par
+"jour": N. Modifiez le texte entre guillemets, en gardant guillemets et virgules.
+Dans un texte, \n signifie « retour à la ligne ».
 
-Pour être sûr que les visiteurs voient la nouvelle version, augmentez le
-numéro "?v=11" en "?v=12" dans index.html (lignes qui appellent les fichiers
-assets/...).
+Les tickets affichent le titre original (VO) ; la fiche affiche la VO en grand et la VF
+en dessous. Le lien JustWatch cherche avec le titre français.
+
+Après une modification, augmentez ?v= dans les trois pages HTML (index, manifeste,
+qui-sommes-nous) pour que les visiteurs voient la nouvelle version.
 
 OÙ REGARDER : À REVÉRIFIER
 --------------------------
-Les plateformes ont été vérifiées le 26 octobre 2026 (source JustWatch).
-Les catalogues changent souvent : pensez à les revérifier fin novembre
-(champs "abonnement" et "location" de chaque film dans assets/films.js),
-puis mettez à jour la date en haut du fichier (VERIF_PLATEFORMES).
+Plateformes vérifiées le 29 novembre 2026 (source JustWatch, France).
+Les catalogues changent souvent : revérifiez les champs "abonnement" et "location"
+de chaque film dans assets/films.js, puis mettez à jour la date en haut du fichier
+(VERIF_PLATEFORMES).
+
+MISE EN LIGNE
+-------------
+Le site est publié par GitHub Pages depuis ce dépôt (branche main) sur romcom.eu.
+Un envoi sur main suffit : GitHub republie en une minute environ.
